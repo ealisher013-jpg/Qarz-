@@ -2,552 +2,300 @@
 <html lang="uz">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Qarz daftar</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{
-  --bg: var(--tg-theme-bg-color, #0f1115);
-  --bg2: var(--tg-theme-secondary-bg-color, #181b22);
-  --text: var(--tg-theme-text-color, #f2f3f5);
-  --hint: var(--tg-theme-hint-color, #8a8f98);
-  --accent: var(--tg-theme-button-color, #3b82f6);
-  --accent-text: var(--tg-theme-button-text-color, #ffffff);
-  --red: #ef4444; --green: #22c55e; --amber: #f59e0b;
-  --line: rgba(127,127,127,.18);
-  --r: 14px;
-}
+:root{--bg:var(--tg-theme-bg-color,#0f1115);--bg2:var(--tg-theme-secondary-bg-color,#181b22);--text:var(--tg-theme-text-color,#f2f3f5);--hint:var(--tg-theme-hint-color,#8a8f98);--acc:var(--tg-theme-button-color,#3b82f6);--acct:var(--tg-theme-button-text-color,#fff);--red:#ef4444;--green:#22c55e;--line:rgba(127,127,127,.18)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 system-ui,Roboto,sans-serif}
 body{padding:14px 14px 96px}
 button{font:inherit;cursor:pointer;border:0}
 .hidden{display:none!important}
-.row{display:flex;align-items:center;gap:10px}
-.between{justify-content:space-between}
 .hint{color:var(--hint);font-size:13px}
-.card{background:var(--bg2);border-radius:var(--r);padding:14px}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .top h1{font-size:20px;margin:0}
-.iconbtn{background:var(--bg2);color:var(--text);width:38px;height:38px;border-radius:12px;font-size:18px}
+.ib{background:var(--bg2);color:var(--text);width:38px;height:38px;border-radius:12px;font-size:18px}
 #status{font-size:12px;color:var(--hint);min-height:16px;text-align:right}
-.sum .big{font-size:30px;font-weight:700;color:var(--red);margin:2px 0 8px}
-.sum .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sum .grid div{background:var(--bg);border-radius:10px;padding:8px 10px}
-.sum .grid b{display:block;font-size:15px}
-.search{width:100%;margin:12px 0 10px;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;outline:none}
+.sum{background:var(--bg2);border-radius:14px;padding:14px}
+.big{font-size:30px;font-weight:700;color:var(--red);margin:2px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.grid b{display:block}
+.search,.f input,.f select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;outline:none}
+.search{margin:12px 0 10px}
 .tabs{display:flex;gap:6px;margin-bottom:10px}
 .tabs button{flex:1;padding:9px;border-radius:10px;background:var(--bg2);color:var(--hint);font-weight:600}
-.tabs button.on{background:var(--accent);color:var(--accent-text)}
-.item{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.tabs .on{background:var(--acc);color:var(--acct)}
+.item,.ent{display:flex;gap:12px;align-items:center;background:var(--bg2);border-radius:14px;padding:12px;margin-bottom:8px}
 .ava{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;flex:none;color:#fff}
-.item .mid{flex:1;min-width:0}
-.item .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .sub{font-size:12.5px;color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .amt{text-align:right;font-weight:700;color:var(--red);white-space:nowrap}
-.item .amt.ok{color:var(--green)}
+.mid{flex:1;min-width:0}
+.name{font-weight:600}
+.sub{font-size:12.5px;color:var(--hint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amt{font-weight:700;color:var(--red);white-space:nowrap}
+.ok{color:var(--green)!important}
 .bar{height:5px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
-.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:rgba(245,158,11,.18);color:var(--amber);margin-left:4px;vertical-align:1px}
+.bar i{display:block;height:100%;background:var(--green)}
 .empty{text-align:center;color:var(--hint);padding:40px 10px}
-.empty div{font-size:42px;margin-bottom:6px}
-.fab{position:fixed;left:14px;right:14px;bottom:16px;padding:15px;border-radius:14px;background:var(--accent);color:var(--accent-text);font-weight:700;font-size:16px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.dhead{text-align:center;padding:6px 0 12px}
-.dhead .ava{width:64px;height:64px;font-size:26px;margin:0 auto 8px}
-.dhead h2{margin:0;font-size:21px}
-.dhead .left{font-size:32px;font-weight:800;color:var(--red);margin-top:6px}
-.dhead .left.ok{color:var(--green)}
+.fab{position:fixed;left:14px;right:14px;bottom:16px;padding:15px;border-radius:14px;background:var(--acc);color:var(--acct);font-weight:700;font-size:16px}
+.dh{text-align:center;padding:6px 0 12px}
+.dh .ava{width:64px;height:64px;font-size:26px;margin:0 auto 8px}
+.dh h2{margin:0;font-size:21px}
+.left{font-size:32px;font-weight:800;color:var(--red);margin-top:6px}
+.links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.links a{padding:7px 13px;border-radius:20px;background:var(--bg2);color:var(--acc);text-decoration:none;font-weight:600;font-size:14px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .stats div{background:var(--bg2);border-radius:12px;padding:10px;text-align:center}
-.stats b{display:block;font-size:15px}
+.stats b{display:block}
 .stats span{font-size:11.5px;color:var(--hint)}
-.info{background:var(--bg2);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:14px}
-.info p{margin:3px 0}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.acts button{padding:12px 8px;border-radius:12px;background:var(--bg2);color:var(--text);font-weight:600}
-.acts .main{grid-column:1/-1;background:var(--green);color:#fff;font-size:16px;padding:14px}
-.acts .danger{color:var(--red)}
-h3{font-size:14px;color:var(--hint);text-transform:uppercase;letter-spacing:.04em;margin:6px 2px 8px}
-.ent{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--bg2);border-radius:12px;margin-bottom:6px}
-.ent .ic{font-size:18px}
-.ent .mid{flex:1;min-width:0}
-.ent .t{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.acts button{width:100%;padding:13px;border-radius:12px;background:var(--bg2);color:var(--text);font-weight:600;margin-bottom:8px}
+.acts .main{background:var(--green);color:#fff;font-size:16px}
+.acts .del{color:var(--red)}
+h3{font-size:14px;color:var(--hint);margin:10px 2px 8px}
 .ent .a{font-weight:700;white-space:nowrap}
-.ent .a.d{color:var(--red)} .ent .a.p{color:var(--green)}
-.ent .x{background:none;color:var(--hint);font-size:18px;padding:0 2px 0 6px}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:50}
-.sheet{background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:16px 16px 22px;max-height:92vh;overflow:auto;animation:up .18s ease-out}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.x{background:none;color:var(--hint);font-size:18px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;z-index:50}
+.sheet{background:var(--bg);width:100%;border-radius:18px 18px 0 0;padding:16px 16px 22px;max-height:92vh;overflow:auto}
 .sheet h2{margin:0 0 12px;font-size:18px}
 .f{margin-bottom:11px}
 .f label{display:block;font-size:13px;color:var(--hint);margin:0 0 5px 2px}
-.f input,.f select,.f textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--text);font:inherit;outline:none}
-.f textarea{min-height:110px;font-size:12px}
-.f input:focus,.f textarea:focus{border-color:var(--accent)}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chips button{padding:6px 11px;border-radius:20px;background:var(--bg2);color:var(--text);font-size:13px;font-weight:600}
-.err{color:var(--red);font-size:13.5px;min-height:18px;margin:2px 2px 8px}
-.sbtns{display:flex;gap:8px}
-.sbtns button{flex:1;padding:14px;border-radius:12px;font-weight:700}
-.sbtns .ok{background:var(--accent);color:var(--accent-text)}
-.sbtns .no{background:var(--bg2);color:var(--text)}
-.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.chips button{padding:6px 11px;border-radius:20px;background:var(--bg2);color:var(--text);font-size:13px;margin-top:6px}
+.err{color:var(--red);font-size:13.5px;min-height:18px;margin-bottom:8px}
+.sb{display:flex;gap:8px}
+.sb button{flex:1;padding:14px;border-radius:12px;font-weight:700;background:var(--bg2);color:var(--text)}
+.sb .go{background:var(--acc);color:var(--acct)}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99}
 </style>
 </head>
 <body>
-
 <div id="home">
-  <div class="top">
-    <h1>📒 Qarz daftar</h1>
-    <button class="iconbtn" id="btnSettings" title="Sozlamalar">⚙️</button>
-  </div>
-  <div id="status"></div>
-  <div class="card sum" id="summary"></div>
-  <input class="search" id="search" placeholder="🔍 Ism yoki sabab bo'yicha qidirish">
-  <div class="tabs">
-    <button id="tabActive" class="on">Faol</button>
-    <button id="tabClosed">Yopilgan</button>
-  </div>
-  <div id="list"></div>
-  <button class="fab" id="btnNew">➕ Yangi qarz yozish</button>
+<div class="top"><h1>📒 Qarz daftar</h1><button class="ib" id="bSet">⚙️</button></div>
+<div id="status"></div>
+<div class="sum" id="summary"></div>
+<input class="search" id="search" placeholder="🔍 Ism, nik yoki sabab bo'yicha qidirish">
+<div class="tabs"><button id="tA" class="on">Faol</button><button id="tC">Yopilgan</button></div>
+<div id="list"></div>
+<button class="fab" id="bNew">➕ Yangi qarz yozish</button>
 </div>
-
 <div id="detail" class="hidden">
-  <div class="top">
-    <button class="iconbtn" id="btnBack">←</button>
-    <div></div>
-    <button class="iconbtn" id="btnEdit" title="Tahrirlash">✏️</button>
-  </div>
-  <div id="dbody"></div>
+<div class="top"><button class="ib" id="bBack">←</button><button class="ib" id="bEdit">✏️</button></div>
+<div id="dbody"></div>
 </div>
-
 <div id="sheetRoot"></div>
-
 <script>
-const tg = window.Telegram && window.Telegram.WebApp;
-const inTg = !!(tg && tg.initData);
-if (tg) { try { tg.ready(); tg.expand(); } catch(e){} }
-const ver = v => !!(tg && tg.isVersionAtLeast && tg.isVersionAtLeast(v));
-const hasCloud = inTg && ver('6.9') && !!tg.CloudStorage;
-const haptic = t => { try { tg.HapticFeedback.notificationOccurred(t); } catch(e){} };
-const tap = () => { try { tg.HapticFeedback.impactOccurred('light'); } catch(e){} };
-function ask(msg, cb){ if (inTg && ver('6.2')) tg.showConfirm(msg, ok => ok && cb()); else if (confirm(msg)) cb(); }
-
-const LS_KEY = 'qarz_daftar_v1';
-let DB = { v:1, cur:'$', savedAt:0, people:[] };
-let prevChunks = 0;
-
-const cGet = keys => new Promise((res,rej)=>tg.CloudStorage.getItems(keys,(e,v)=>e?rej(e):res(v||{})));
-const cSet = (k,v) => new Promise((res,rej)=>tg.CloudStorage.setItem(k,v,(e,ok)=>e?rej(e):res(ok)));
-const cDel = keys => new Promise(res=>tg.CloudStorage.removeItems(keys,()=>res()));
-
-function parseDB(txt){
-  try { const d = JSON.parse(txt); if (d && Array.isArray(d.people)) return d; } catch(e){}
-  return null;
-}
-
+const tg=window.Telegram&&window.Telegram.WebApp;
+const inTg=!!(tg&&tg.initData);
+if(tg){try{tg.ready();tg.expand()}catch(e){}}
+const ver=v=>!!(tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast(v));
+const hasCloud=inTg&&ver('6.9')&&!!tg.CloudStorage;
+const haptic=t=>{try{tg.HapticFeedback.notificationOccurred(t)}catch(e){}};
+function ask(m,cb){if(inTg&&ver('6.2'))tg.showConfirm(m,ok=>ok&&cb());else if(confirm(m))cb()}
+const $=id=>document.getElementById(id);
+const LS='qarz_daftar_v1';
+let DB={v:1,cur:'$',savedAt:0,people:[]},prevN=0;
+const cGet=k=>new Promise((r,j)=>tg.CloudStorage.getItems(k,(e,v)=>e?j(e):r(v||{})));
+const cSet=(k,v)=>new Promise((r,j)=>tg.CloudStorage.setItem(k,v,(e,o)=>e?j(e):r(o)));
+const cDel=k=>new Promise(r=>tg.CloudStorage.removeItems(k,()=>r()));
+function parseDB(t){try{const d=JSON.parse(t);if(d&&Array.isArray(d.people))return d}catch(e){}return null}
 async function load(){
-  let local = null, cloud = null;
-  try { local = parseDB(localStorage.getItem(LS_KEY)); } catch(e){}
-  if (hasCloud){
-    try{
-      const m = await cGet(['qd_n']);
-      const n = parseInt(m.qd_n || '0', 10);
-      if (n > 0){
-        const keys = Array.from({length:n}, (_,i)=>'qd_'+i);
-        const vals = await cGet(keys);
-        cloud = parseDB(keys.map(k=>vals[k]||'').join(''));
-        prevChunks = n;
-      }
-    }catch(e){ console.warn('cloud load', e); }
-  }
-  const best = [cloud, local].filter(Boolean).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];
-  if (best) DB = best;
-  if (!DB.cur) DB.cur = '$';
-  if (cloud && local && (local.savedAt||0) > (cloud.savedAt||0)) cloudSave();
+  let local=null,cloud=null;
+  try{local=parseDB(localStorage.getItem(LS))}catch(e){}
+  if(hasCloud){try{
+    const n=parseInt((await cGet(['qd_n'])).qd_n||'0',10);
+    if(n>0){const ks=Array.from({length:n},(_,i)=>'qd_'+i);const v=await cGet(ks);cloud=parseDB(ks.map(k=>v[k]||'').join(''));prevN=n}
+  }catch(e){}}
+  const best=[cloud,local].filter(Boolean).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];
+  if(best)DB=best;
+  if(!DB.cur)DB.cur='$';
+  if(cloud&&local&&(local.savedAt||0)>(cloud.savedAt||0))cloudSave();
 }
-
-let saving = false, pending = false;
-function save(){
-  DB.savedAt = Date.now();
-  try { localStorage.setItem(LS_KEY, JSON.stringify(DB)); } catch(e){}
-  cloudSave();
-  render();
-}
+let saving=false,pending=false;
+function save(){DB.savedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}cloudSave();render()}
 async function cloudSave(){
-  if (!hasCloud) { setStatus(inTg ? '' : 'Brauzer rejimi: faqat shu qurilmada saqlanadi'); return; }
-  if (saving) { pending = true; return; }
-  saving = true;
-  do {
-    pending = false;
-    setStatus('Saqlanmoqda…');
-    const txt = JSON.stringify(DB), SZ = 3500, chunks = [];
-    for (let i=0;i<txt.length;i+=SZ) chunks.push(txt.slice(i,i+SZ));
+  if(!hasCloud)return;
+  if(saving){pending=true;return}
+  saving=true;
+  do{pending=false;setStatus('Saqlanmoqda…');
+    const t=JSON.stringify(DB),ch=[];for(let i=0;i<t.length;i+=3500)ch.push(t.slice(i,i+3500));
     try{
-      for (let i=0;i<chunks.length;i++) await cSet('qd_'+i, chunks[i]);
-      await cSet('qd_n', String(chunks.length));
-      if (prevChunks > chunks.length){
-        const old=[]; for (let i=chunks.length;i<prevChunks;i++) old.push('qd_'+i);
-        await cDel(old);
-      }
-      prevChunks = chunks.length;
-      setStatus('☁️ Saqlandi');
-    }catch(e){ console.warn(e); setStatus('⚠️ Bulutga saqlanmadi — telefonda saqlandi'); }
-  } while (pending);
-  saving = false;
+      for(let i=0;i<ch.length;i++)await cSet('qd_'+i,ch[i]);
+      await cSet('qd_n',String(ch.length));
+      if(prevN>ch.length){const o=[];for(let i=ch.length;i<prevN;i++)o.push('qd_'+i);await cDel(o)}
+      prevN=ch.length;setStatus('☁️ Saqlandi');
+    }catch(e){setStatus('⚠️ Bulutga saqlanmadi — telefonda saqlandi')}
+  }while(pending);
+  saving=false;
 }
-let stT; function setStatus(t){ const el=document.getElementById('status'); el.textContent=t; clearTimeout(stT); if (t==='☁️ Saqlandi') stT=setTimeout(()=>el.textContent='',2000); }
-
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-const r2 = n => Math.round(n*100)/100;
-const pad = n => String(n).padStart(2,'0');
-const today = () => { const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
-const fdate = s => s ? s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4) : '';
-function addDays(s, n){ const d=new Date(s+'T12:00:00'); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
-function money(n){
-  const s = (Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2}).replace(/ /g,' ');
-  return DB.cur === '$' ? s+'$' : s+' '+DB.cur;
-}
+let stT;function setStatus(t){$('status').textContent=t;clearTimeout(stT);if(t==='☁️ Saqlandi')stT=setTimeout(()=>$('status').textContent='',2000)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const r2=n=>Math.round(n*100)/100;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const fdate=s=>s?s.slice(8,10)+'.'+s.slice(5,7)+'.'+s.slice(0,4):'';
+function money(n){const s=r2(n).toLocaleString('ru-RU',{maximumFractionDigits:2}).replace(/\s/g,' ');return DB.cur==='$'?s+'$':s+' '+DB.cur}
 function parseAmt(t){
-  t = String(t||'').trim(); if (!t) return NaN;
-  t = t.replace(/[^\d.,]/g,'');
-  if (t.includes(',') && !t.includes('.') && t.split(',').pop().length <= 2) t = t.replace(',', '.');
-  else t = t.replace(/,/g,'');
-  const n = parseFloat(t);
-  return isFinite(n) ? r2(n) : NaN;
+  t=String(t||'').replace(/[^\d.,]/g,'');if(!t)return NaN;
+  if(t.includes(',')&&!t.includes('.')&&t.split(',').pop().length<=2)t=t.replace(',','.');else t=t.replace(/,/g,'');
+  const n=parseFloat(t);return isFinite(n)?r2(n):NaN;
 }
-const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLORS = ['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316'];
-const color = name => { let h=0; for (const c of name) h=(h*31+c.charCodeAt(0))|0; return COLORS[Math.abs(h)%COLORS.length]; };
-const ava = (p, cls='') => `<div class="ava ${cls}" style="background:${color(p.name)}">${esc(p.name.trim()[0]||'?').toUpperCase()}</div>`;
-function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),1800); }
-
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL=['#ef4444','#f59e0b','#10b981','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#f97316'];
+const ava=p=>{let h=0;for(const c of p.name)h=(h*31+c.charCodeAt(0))|0;return`<div class="ava" style="background:${COL[Math.abs(h)%8]}">${esc((p.name.trim()[0]||'?').toUpperCase())}</div>`};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+function contact(c){
+  c=String(c||'').trim();if(!c)return null;
+  const u=c.replace(/^https?:\/\/(t\.me|telegram\.me)\//i,'').replace(/^@/,'');
+  const d=c.replace(/\D/g,'');
+  if(/^\+?[\d\s\-()]{7,}$/.test(c))return{phone:(c[0]==='+'?'+':'')+d,tgp:d.length>=11?'https://t.me/+'+d:''};
+  if(/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(u))return{user:u};
+  return{raw:c};
+}
+function linksHTML(p){
+  const c=contact(p.contact);if(!c)return'';
+  if(c.user)return`<a href="#" data-tg="https://t.me/${c.user}">✈️ @${esc(c.user)}</a>`;
+  if(c.phone)return`<a href="tel:${c.phone}">📞 ${esc(p.contact)}</a>`+(c.tgp?`<a href="#" data-tg="${c.tgp}">✈️ Telegram</a>`:'');
+  return`<a href="#">${esc(c.raw)}</a>`;
+}
+function openTg(url){if(inTg&&tg.openTelegramLink)tg.openTelegramLink(url);else window.open(url,'_blank')}
 function stats(p){
-  let debt=0, paid=0, lastPay=null, firstDebt=null;
-  for (const e of p.entries){
-    if (e.t==='d'){ debt+=e.a; if (!firstDebt || e.date<firstDebt) firstDebt=e.date; }
-    else { paid+=e.a; if (!lastPay || e.date>=lastPay.date) lastPay=e; }
-  }
-  debt=r2(debt); paid=r2(paid);
-  const left = r2(debt-paid);
-  let next=null, due=false, weeks=null, finish=null;
-  if (p.weekly>0 && left>0){
-    next = addDays(lastPay ? lastPay.date : (firstDebt||today()), 7);
-    due = next <= today();
-    weeks = Math.ceil(left / p.weekly);
-    finish = addDays(next, (weeks-1)*7);
-  }
-  return {debt, paid, left, lastPay, next, due, weeks, finish};
+  let debt=0,paid=0,last=null;
+  for(const e of p.entries){if(e.t==='d')debt+=e.a;else{paid+=e.a;if(!last||e.date>=last.date)last=e}}
+  debt=r2(debt);paid=r2(paid);
+  return{debt,paid,left:r2(debt-paid),last,nPay:p.entries.filter(e=>e.t==='p').length};
 }
-const find = id => DB.people.find(p=>p.id===id);
-const findByName = n => DB.people.find(p=>p.name.trim().toLowerCase()===n.trim().toLowerCase());
-  let tab='active', current=null;
-
-function render(){
-  if (current && find(current)) renderDetail(); else { current=null; showHome(); }
-  renderHome();
-}
-
+const find=id=>DB.people.find(p=>p.id===id);
+const byName=n=>DB.people.find(p=>p.name.trim().toLowerCase()===n.trim().toLowerCase());
+  let tab='active',current=null;
+function render(){if(current&&find(current))renderDetail();else{current=null;showHome()}renderHome()}
 function renderHome(){
-  let tot=0, given=0, back=0, active=0, weekSum=0, dueN=0;
-  for (const p of DB.people){
-    const s=stats(p); given+=s.debt; back+=s.paid;
-    if (s.left>0){ tot+=s.left; active++; if (p.weekly) weekSum+=Math.min(p.weekly,s.left); if (s.due) dueN++; }
-  }
-  document.getElementById('summary').innerHTML = `
-    <div class="hint">Jami qoldiq (sizga qaytishi kerak)</div>
-    <div class="big">${money(tot)}</div>
-    <div class="grid">
-      <div><span class="hint">Berilgan</span><b>${money(given)}</b></div>
-      <div><span class="hint">Qaytgan</span><b style="color:var(--green)">${money(back)}</b></div>
-      <div><span class="hint">Qarzdorlar</span><b>${active} ta</b></div>
-      <div><span class="hint">Haftalik tushum</span><b>${money(weekSum)}</b></div>
-    </div>
-    ${dueN ? `<div style="margin-top:10px;color:var(--amber);font-weight:600">⏰ ${dueN} kishining to'lov kuni keldi</div>`:''}`;
-
-  const q = document.getElementById('search').value.trim().toLowerCase();
-  const rows = DB.people.map(p=>({p, s:stats(p)}))
-    .filter(({s}) => tab==='active' ? s.left>0 : s.left<=0)
-    .filter(({p}) => !q || p.name.toLowerCase().includes(q) || p.entries.some(e=>(e.note||'').toLowerCase().includes(q)))
-    .sort((a,b)=> tab==='active' ? ((b.s.due-a.s.due) || (b.s.left-a.s.left)) : (b.p.created||'').localeCompare(a.p.created||''));
-
-  const nA = DB.people.filter(p=>stats(p).left>0).length;
-  document.getElementById('tabActive').textContent = `Faol (${nA})`;
-  document.getElementById('tabClosed').textContent = `Yopilgan (${DB.people.length-nA})`;
-
-  const list = document.getElementById('list');
-  if (!rows.length){
-    list.innerHTML = `<div class="empty"><div>${tab==='active'?'📭':'✅'}</div>${
-      q ? 'Hech narsa topilmadi' : tab==='active' ? 'Hozircha qarzdor yo\'q.<br>Pastdagi tugma bilan yangi qarz yozing.' : 'Yopilgan qarzlar shu yerda chiqadi'}</div>`;
-    return;
-  }
-  list.innerHTML = rows.map(({p,s})=>{
-    const pct = s.debt ? Math.min(100, s.paid/s.debt*100) : 0;
-    const reasons = p.entries.filter(e=>e.t==='d' && e.note).map(e=>e.note);
-    let sub = reasons.length ? reasons.join(', ') : '';
-    if (s.left>0 && p.weekly) sub = `Haftasiga ${money(p.weekly)} · ~${s.weeks} hafta` + (sub ? ' · '+sub : '');
-    return `<div class="item" data-id="${p.id}">
-      ${ava(p)}
-      <div class="mid">
-        <div class="name">${esc(p.name)}${s.due?'<span class="badge">⏰ to\'lov kuni</span>':''}</div>
-        <div class="sub">${esc(sub || 'Jami: '+money(s.debt))}</div>
-        <div class="bar"><i style="width:${pct}%"></i></div>
-      </div>
-      <div class="amt ${s.left<=0?'ok':''}">${s.left<=0 ? '✅ Yopildi' : money(s.left)}</div>
-    </div>`;
+  let tot=0,given=0,back=0,act=0,cl=0;
+  for(const p of DB.people){const s=stats(p);given+=s.debt;back+=s.paid;if(s.left>0){tot+=s.left;act++}else cl++}
+  $('summary').innerHTML=`<div class="hint">Jami qoldiq (sizga qaytishi kerak)</div><div class="big">${money(tot)}</div>
+<div class="grid"><div><span class="hint">Berilgan</span><b>${money(given)}</b></div><div><span class="hint">Qaytgan</span><b class="ok">${money(back)}</b></div>
+<div><span class="hint">Qarzdorlar</span><b>${act} ta</b></div><div><span class="hint">Yopilgan</span><b>${cl} ta</b></div></div>`;
+  $('tA').textContent=`Faol (${act})`;$('tC').textContent=`Yopilgan (${cl})`;
+  const q=$('search').value.trim().toLowerCase();
+  const rows=DB.people.map(p=>({p,s:stats(p)}))
+    .filter(({s})=>tab==='active'?s.left>0:s.left<=0)
+    .filter(({p})=>!q||(p.name+' '+(p.contact||'')+' '+p.entries.map(e=>e.note).join(' ')).toLowerCase().includes(q))
+    .sort((a,b)=>tab==='active'?b.s.left-a.s.left:(b.p.created||'').localeCompare(a.p.created||''));
+  if(!rows.length){$('list').innerHTML=`<div class="empty">${q?'Hech narsa topilmadi':tab==='active'?'📭 Hozircha qarzdor yo\'q':'Yopilgan qarzlar shu yerda chiqadi'}</div>`;return}
+  $('list').innerHTML=rows.map(({p,s})=>{
+    const pct=s.debt?Math.min(100,s.paid/s.debt*100):0;
+    let sub=p.entries.filter(e=>e.t==='d'&&e.note).map(e=>e.note).join(', ');
+    if(s.paid>0)sub=`To'langan ${money(s.paid)} / ${money(s.debt)}`+(sub?' · '+sub:'');
+    if(p.contact)sub=p.contact+(sub?' · '+sub:'');
+    return`<div class="item" data-id="${p.id}">${ava(p)}<div class="mid"><div class="name">${esc(p.name)}</div>
+<div class="sub">${esc(sub||'Jami: '+money(s.debt))}</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+<div class="amt ${s.left<=0?'ok':''}">${s.left<=0?'✅ Yopildi':money(s.left)}</div></div>`;
   }).join('');
 }
-
-function showHome(){
-  document.getElementById('home').classList.remove('hidden');
-  document.getElementById('detail').classList.add('hidden');
-  try { tg.BackButton.hide(); } catch(e){}
-}
-function openDetail(id){
-  current=id; tap();
-  document.getElementById('home').classList.add('hidden');
-  document.getElementById('detail').classList.remove('hidden');
-  try { tg.BackButton.show(); } catch(e){}
-  renderDetail(); window.scrollTo(0,0);
-}
-function goHome(){ current=null; showHome(); renderHome(); }
-
+function showHome(){$('home').classList.remove('hidden');$('detail').classList.add('hidden');try{tg.BackButton.hide()}catch(e){}}
+function openDetail(id){current=id;$('home').classList.add('hidden');$('detail').classList.remove('hidden');try{tg.BackButton.show()}catch(e){}renderDetail();scrollTo(0,0)}
+function goHome(){current=null;showHome();renderHome()}
 function renderDetail(){
-  const p = find(current); if (!p) return goHome();
-  const s = stats(p);
-  const pct = s.debt ? Math.min(100, s.paid/s.debt*100) : 0;
-  const ents = [...p.entries].sort((a,b)=> (b.date+b.id).localeCompare(a.date+a.id));
-  let info = '';
-  if (s.left>0 && p.weekly){
-    info = `<div class="info">
-      <p>📅 Keyingi to'lov: <b>${fdate(s.next)}</b> ${s.due?'<span class="badge">⏰ keldi</span>':''}</p>
-      <p>⏳ Qoldi: <b>~${s.weeks} hafta</b> (taxminan ${fdate(s.finish)} gacha)</p>
-      ${s.lastPay?`<p>🕒 Oxirgi to'lov: ${fdate(s.lastPay.date)} — ${money(s.lastPay.a)}</p>`:''}
-    </div>`;
-  } else if (s.left>0){
-    info = `<div class="info"><p>ℹ️ Haftalik to'lov belgilanmagan. ✏️ orqali qo'shish mumkin.</p>
-      ${s.lastPay?`<p>🕒 Oxirgi to'lov: ${fdate(s.lastPay.date)} — ${money(s.lastPay.a)}</p>`:''}</div>`;
-  }
-  const quick = s.left>0 && p.weekly ? Math.min(p.weekly, s.left) : 0;
-  document.getElementById('dbody').innerHTML = `
-    <div class="dhead">
-      ${ava(p)}
-      <h2>${esc(p.name)}</h2>
-      <div class="left ${s.left<=0?'ok':''}">${s.left<=0 ? '✅ Qarz yopildi' : money(s.left)}</div>
-      <div class="hint">${s.left>0?'qoldiq':''}</div>
-      <div class="bar" style="margin:10px 20px 0"><i style="width:${pct}%"></i></div>
-    </div>
-    <div class="stats">
-      <div><b>${money(s.debt)}</b><span>Jami qarz</span></div>
-      <div><b style="color:var(--green)">${money(s.paid)}</b><span>To'langan</span></div>
-      <div><b>${p.weekly?money(p.weekly):'—'}</b><span>Haftalik</span></div>
-    </div>
-    ${info}
-    <div class="acts">
-      ${quick ? `<button class="main" id="aQuick">⚡ ${money(quick)} to'ladi</button>` : ''}
-      ${s.left>0 ? `<button id="aPay">💵 Boshqa summa</button>` : ''}
-      <button id="aDebt" ${s.left>0?'':'style="grid-column:1/-1"'}>➕ Yana qarz</button>
-      <button class="danger" id="aDel" style="grid-column:1/-1">🗑 Odamni o'chirish</button>
-    </div>
-    <h3>Tarix</h3>
-    ${ents.map(e=>`<div class="ent">
-      <div class="ic">${e.t==='d'?'🔴':'🟢'}</div>
-      <div class="mid">
-        <div class="t">${e.t==='d' ? esc(e.note||'Qarz') : (e.note?esc(e.note):"To'lov")}</div>
-        <div class="hint">${fdate(e.date)} · ${e.t==='d'?'qarz oldi':"to'ladi"}</div>
-      </div>
-      <div class="a ${e.t}">${e.t==='d'?'+':'−'}${money(e.a)}</div>
-      <button class="x" data-del="${e.id}">×</button>
-    </div>`).join('') || '<div class="hint">Yozuv yo\'q</div>'}`;
-
-  const $ = id => document.getElementById(id);
-  if ($('aQuick')) $('aQuick').onclick = () => addPay(p, quick, today(), '');
-  if ($('aPay')) $('aPay').onclick = () => payForm(p);
-  $('aDebt').onclick = () => debtForm(p);
-  $('aDel').onclick = () => ask(`${p.name} va uning butun tarixi o'chirilsinmi?`, ()=>{
-    DB.people = DB.people.filter(x=>x.id!==p.id); haptic('warning'); goHome(); save();
-  });
-  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
-    const e = p.entries.find(x=>x.id===b.dataset.del);
-    ask(`Bu yozuv o'chirilsinmi?\n${fdate(e.date)} · ${e.t==='d'?'qarz':"to'lov"} ${money(e.a)}`, ()=>{
-      p.entries = p.entries.filter(x=>x.id!==e.id);
-      if (!p.entries.length){ DB.people = DB.people.filter(x=>x.id!==p.id); goHome(); }
+  const p=find(current);if(!p)return goHome();
+  const s=stats(p),pct=s.debt?Math.min(100,s.paid/s.debt*100):0;
+  const asc=[...p.entries].sort((a,b)=>(a.date+a.id).localeCompare(b.date+b.id));
+  let run=0;const bal={};for(const e of asc){run=r2(run+(e.t==='d'?e.a:-e.a));bal[e.id]=run}
+  $('dbody').innerHTML=`<div class="dh">${ava(p)}<h2>${esc(p.name)}</h2>
+<div class="links">${linksHTML(p)}</div>
+<div class="left ${s.left<=0?'ok':''}">${s.left<=0?'✅ Qarz yopildi':money(s.left)}</div>
+<div class="hint">${s.left>0?'qoldiq':''}</div><div class="bar" style="margin:10px 20px 0"><i style="width:${pct}%"></i></div></div>
+<div class="stats"><div><b>${money(s.debt)}</b><span>Jami qarz</span></div><div><b class="ok">${money(s.paid)}</b><span>To'langan</span></div><div><b>${s.nPay} ta</b><span>To'lovlar</span></div></div>
+<div class="acts">${s.left>0?'<button class="main" id="aPay">💵 To\'lov qildi (minus)</button>':''}
+<button id="aDebt">➕ Yana qarz qo'shish</button><button class="del" id="aDel">🗑 Odamni o'chirish</button></div>
+<h3>TARIX</h3>${asc.reverse().map(e=>`<div class="ent"><div>${e.t==='d'?'🔴':'🟢'}</div><div class="mid">
+<div class="name">${esc(e.note||(e.t==='d'?'Qarz':"To'lov"))}</div>
+<div class="hint">${fdate(e.date)} · ${e.t==='d'?'qarz oldi':"to'ladi"} · qoldiq ${money(bal[e.id])}</div></div>
+<div class="a ${e.t==='d'?'amt':'ok'}">${e.t==='d'?'+':'−'}${money(e.a)}</div><button class="x" data-del="${e.id}">×</button></div>`).join('')}`;
+  if($('aPay'))$('aPay').onclick=()=>payForm(p);
+  $('aDebt').onclick=()=>debtForm(p);
+  $('aDel').onclick=()=>ask(`${p.name} va butun tarixi o'chirilsinmi?`,()=>{DB.people=DB.people.filter(x=>x!==p);goHome();save()});
+  document.querySelectorAll('[data-tg]').forEach(a=>a.onclick=ev=>{ev.preventDefault();openTg(a.dataset.tg)});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const e=p.entries.find(x=>x.id===b.dataset.del);
+    ask(`Bu yozuv o'chirilsinmi?\n${fdate(e.date)} · ${money(e.a)}`,()=>{
+      p.entries=p.entries.filter(x=>x!==e);
+      if(!p.entries.length){DB.people=DB.people.filter(x=>x!==p);goHome()}
       save();
     });
   });
 }
-
-function addPay(p, a, date, note){
-  const s = stats(p);
-  if (a > s.left + 0.001) return `To'lov qoldiqdan (${money(s.left)}) ko'p bo'lishi mumkin emas`;
-  p.entries.push({id:uid(), t:'p', a, date, note});
-  const left = r2(s.left - a);
-  haptic('success');
-  toast(left<=0 ? `🎉 ${p.name}ning qarzi to'liq yopildi!` : `✅ ${money(a)} qabul qilindi. Qoldiq: ${money(left)}`);
-  save();
+function sheet({title,fields,ok='Saqlash',onSubmit,extra=''}){
+  $('sheetRoot').innerHTML=`<div class="ov"><form class="sheet" autocomplete="off"><h2>${title}</h2>
+${fields.map(f=>`<div class="f"><label>${f.label}</label>${f.options
+?`<select id="f_${f.id}">${f.options.map(o=>`<option ${o===f.value?'selected':''}>${esc(o)}</option>`).join('')}</select>`
+:`<input id="f_${f.id}" type="${f.type||'text'}" ${f.num?'inputmode="decimal"':''} value="${esc(f.value??'')}" placeholder="${esc(f.ph||'')}">`}
+${f.chips?`<div class="chips">${f.chips.map(c=>`<button type="button" data-chip="${f.id}" data-v="${c}">${c}</button>`).join(' ')}</div>`:''}</div>`).join('')}
+${extra}<div class="err" id="ferr"></div><div class="sb"><button type="button" id="fno">Bekor</button><button type="submit" class="go">${ok}</button></div></form></div>`;
+  const ov=$('sheetRoot').firstChild,form=ov.querySelector('form'),close=()=>$('sheetRoot').innerHTML='';
+  ov.onclick=e=>{if(e.target===ov)close()};
+  $('fno').onclick=close;
+  form.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>$('f_'+b.dataset.chip).value=b.dataset.v);
+  form.onsubmit=e=>{e.preventDefault();const v={};fields.forEach(f=>v[f.id]=$('f_'+f.id).value.trim());
+    const err=onSubmit(v);if(err){$('ferr').textContent=err;haptic('error')}else close()};
 }
-
-function sheet({title, fields, okText='Saqlash', onSubmit, extra=''}){
-  const root = document.getElementById('sheetRoot');
-  root.innerHTML = `<div class="overlay"><form class="sheet" autocomplete="off">
-    <h2>${title}</h2>
-    ${fields.map(f=>`<div class="f">
-      <label for="f_${f.id}">${f.label}</label>
-      ${f.type==='select'
-        ? `<select id="f_${f.id}">${f.options.map(o=>`<option ${o===f.value?'selected':''}>${esc(o)}</option>`).join('')}</select>`
-        : f.type==='textarea'
-        ? `<textarea id="f_${f.id}" placeholder="${esc(f.ph||'')}">${esc(f.value||'')}</textarea>`
-        : `<input id="f_${f.id}" type="${f.type||'text'}" ${f.num?'inputmode="decimal"':''} ${f.list?`list="dl_${f.id}"`:''}
-            value="${esc(f.value??'')}" placeholder="${esc(f.ph||'')}">
-           ${f.list?`<datalist id="dl_${f.id}">${f.list.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>`:''}`}
-      ${f.chips?`<div class="chips">${f.chips.map(c=>`<button type="button" data-chip="${f.id}" data-v="${c}">${c}</button>`).join('')}</div>`:''}
-      ${f.help?`<div class="hint" style="margin:4px 2px 0">${f.help}</div>`:''}
-    </div>`).join('')}
-    ${extra}
-    <div class="err" id="ferr"></div>
-    <div class="sbtns"><button type="button" class="no" id="fno">Bekor</button><button type="submit" class="ok">${okText}</button></div>
-  </form></div>`;
-  const ov = root.firstChild, form = ov.querySelector('form');
-  const close = () => root.innerHTML = '';
-  ov.addEventListener('click', e => { if (e.target===ov) close(); });
-  form.querySelector('#fno').onclick = close;
-  form.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => { document.getElementById('f_'+b.dataset.chip).value = b.dataset.v; tap(); });
-  form.onsubmit = e => {
-    e.preventDefault();
-    const v = {}; fields.forEach(f => v[f.id] = document.getElementById('f_'+f.id).value.trim());
-    const err = onSubmit(v);
-    if (err) { document.getElementById('ferr').textContent = err; haptic('error'); }
-    else close();
-  };
-  const first = form.querySelector('input,textarea'); if (first && !first.value) setTimeout(()=>first.focus(), 150);
-  return form;
-}
-
+const CPH="@nik yoki +998 90 123 45 67";
 function newForm(){
-  sheet({
-    title:'➕ Yangi qarz',
-    fields:[
-      {id:'name', label:'Ism', ph:'Masalan: Akmal', list:DB.people.map(p=>p.name)},
-      {id:'a', label:`Summa (${DB.cur})`, ph:'300', num:true},
-      {id:'note', label:'Nima uchun / nimadan qarz', ph:'Masalan: telefon, mato, naqd pul'},
-      {id:'w', label:`Haftasiga qancha beradi (${DB.cur}) — ixtiyoriy`, ph:'20', num:true, chips:['10','20','50','100']},
-      {id:'date', label:'Sana', type:'date', value:today()},
-    ],
-    onSubmit: v => {
-      if (!v.name) return 'Ismni yozing';
-      const a = parseAmt(v.a); if (!(a>0)) return 'Summani to\'g\'ri yozing (masalan 300)';
-      const w = v.w ? parseAmt(v.w) : 0; if (v.w && !(w>=0)) return 'Haftalik summani to\'g\'ri yozing';
-      let p = findByName(v.name);
-      if (p){
-        p.entries.push({id:uid(), t:'d', a, date:v.date||today(), note:v.note});
-        if (w>0) p.weekly = w;
-        toast(`➕ ${p.name}ning mavjud qarziga qo'shildi`);
-      } else {
-        p = {id:uid(), name:v.name, weekly:w>0?w:0, created:new Date().toISOString(),
-             entries:[{id:uid(), t:'d', a, date:v.date||today(), note:v.note}]};
-        DB.people.push(p);
-        toast('✅ Yozildi');
-      }
-      haptic('success'); tab='active'; setTabs(); save();
-    }
-  });
+  sheet({title:'➕ Yangi qarz',fields:[
+    {id:'name',label:'Ism',ph:'Masalan: Akmal'},
+    {id:'contact',label:'Telegram nik yoki telefon — ixtiyoriy',ph:CPH},
+    {id:'a',label:`Summa (${DB.cur})`,ph:'100',num:true},
+    {id:'note',label:'Nima uchun / nimadan qarz',ph:'Masalan: sumka, mato'},
+    {id:'date',label:'Sana',type:'date',value:today()}],
+  onSubmit:v=>{
+    if(!v.name)return'Ismni yozing';
+    const a=parseAmt(v.a);if(!(a>0))return'Summani to\'g\'ri yozing';
+    let p=byName(v.name);const e={id:uid(),t:'d',a,date:v.date||today(),note:v.note};
+    if(p){p.entries.push(e);if(v.contact)p.contact=v.contact;toast(`➕ ${p.name}ning qarziga qo'shildi`)}
+    else{DB.people.push({id:uid(),name:v.name,contact:v.contact,created:new Date().toISOString(),entries:[e]});toast('✅ Yozildi')}
+    haptic('success');tab='active';setTabs();save();
+  }});
 }
-
 function payForm(p){
-  const s = stats(p);
-  sheet({
-    title:`💵 ${esc(p.name)} to'lov qildi`,
-    fields:[
-      {id:'a', label:`Summa (${DB.cur}) · qoldiq ${money(s.left)}`, ph:p.weekly?String(p.weekly):'20', num:true,
-       chips:[...new Set([p.weekly, s.left].filter(x=>x>0).map(String))]},
-      {id:'date', label:'Sana', type:'date', value:today()},
-      {id:'note', label:'Izoh — ixtiyoriy', ph:'Masalan: naqd, kartaga'},
-    ],
-    okText:'Qabul qilish',
-    onSubmit: v => {
-      const a = parseAmt(v.a); if (!(a>0)) return 'Summani to\'g\'ri yozing';
-      return addPay(p, a, v.date||today(), v.note);
-    }
-  });
+  const s=stats(p);
+  sheet({title:`💵 ${esc(p.name)} to'lov qildi`,ok:'Qabul qilish',fields:[
+    {id:'a',label:`Qancha berdi (${DB.cur}) · qoldiq ${money(s.left)}`,ph:'50',num:true,chips:[String(s.left)]},
+    {id:'date',label:'Sana',type:'date',value:today()},
+    {id:'note',label:'Izoh — ixtiyoriy',ph:'Masalan: naqd, kartaga'}],
+  onSubmit:v=>{
+    const a=parseAmt(v.a);if(!(a>0))return'Summani to\'g\'ri yozing';
+    if(a>s.left+0.001)return`Qoldiqdan (${money(s.left)}) ko'p bo'lishi mumkin emas`;
+    p.entries.push({id:uid(),t:'p',a,date:v.date||today(),note:v.note});
+    const l=r2(s.left-a);haptic('success');
+    toast(l<=0?`🎉 ${p.name}ning qarzi yopildi!`:`✅ ${money(a)} ayirildi. Qoldiq: ${money(l)}`);save();
+  }});
 }
-
 function debtForm(p){
-  sheet({
-    title:`➕ ${esc(p.name)} yana qarz oldi`,
-    fields:[
-      {id:'a', label:`Summa (${DB.cur})`, ph:'100', num:true},
-      {id:'note', label:'Nima uchun', ph:'Masalan: mato'},
-      {id:'date', label:'Sana', type:'date', value:today()},
-    ],
-    onSubmit: v => {
-      const a = parseAmt(v.a); if (!(a>0)) return 'Summani to\'g\'ri yozing';
-      p.entries.push({id:uid(), t:'d', a, date:v.date||today(), note:v.note});
-      haptic('success'); toast('➕ Qo\'shildi'); save();
-    }
-  });
+  sheet({title:`➕ ${esc(p.name)} yana qarz oldi`,fields:[
+    {id:'a',label:`Summa (${DB.cur})`,ph:'100',num:true},
+    {id:'note',label:'Nima uchun',ph:'Masalan: mato'},
+    {id:'date',label:'Sana',type:'date',value:today()}],
+  onSubmit:v=>{const a=parseAmt(v.a);if(!(a>0))return'Summani to\'g\'ri yozing';
+    p.entries.push({id:uid(),t:'d',a,date:v.date||today(),note:v.note});haptic('success');save()}});
 }
-
 function editForm(){
-  const p = find(current); if (!p) return;
-  sheet({
-    title:'✏️ Tahrirlash',
-    fields:[
-      {id:'name', label:'Ism', value:p.name},
-      {id:'w', label:`Haftalik to'lov (${DB.cur}) — 0 bo'lsa yo'q`, value:String(p.weekly||0), num:true, chips:['0','10','20','50','100']},
-    ],
-    onSubmit: v => {
-      if (!v.name) return 'Ismni yozing';
-      const other = findByName(v.name); if (other && other.id!==p.id) return 'Bu ismli odam allaqachon bor';
-      const w = parseAmt(v.w||'0'); if (!(w>=0)) return 'Haftalik summani to\'g\'ri yozing';
-      p.name = v.name; p.weekly = w||0; save();
-    }
-  });
+  const p=find(current);if(!p)return;
+  sheet({title:'✏️ Tahrirlash',fields:[
+    {id:'name',label:'Ism',value:p.name},
+    {id:'contact',label:'Telegram nik yoki telefon',value:p.contact||'',ph:CPH}],
+  onSubmit:v=>{if(!v.name)return'Ismni yozing';const o=byName(v.name);if(o&&o!==p)return'Bu ismli odam bor';
+    p.name=v.name;p.contact=v.contact;save()}});
 }
-
-function settingsForm(){
-  const form = sheet({
-    title:'⚙️ Sozlamalar',
-    fields:[
-      {id:'cur', label:'Valyuta', type:'select', value:DB.cur, options:['$','so\'m','₺','€','₽']},
-      {id:'imp', label:'Zaxiradan tiklash — nusxani shu yerga qo\'ying (ixtiyoriy)', type:'textarea', ph:'{"v":1, ...}'},
-    ],
-    extra:`<button type="button" id="bExp" style="width:100%;padding:12px;border-radius:12px;background:var(--bg2);color:var(--text);font-weight:600;margin-bottom:10px">📋 Zaxira nusxani ko'chirib olish</button>
-      <div class="hint" style="margin:0 2px 10px">${hasCloud?'☁️ Ma\'lumotlar Telegram bulutida saqlanadi — boshqa telefondan kirsangiz ham chiqadi.':'⚠️ Telegram tashqarisida ochilgan: faqat shu brauzerda saqlanadi.'}</div>`,
-    onSubmit: v => {
-      if (v.imp){
-        const d = parseDB(v.imp); if (!d) return 'Zaxira nusxa noto\'g\'ri';
-        ask('Hozirgi ma\'lumotlar zaxiradagisi bilan almashtirilsinmi?', ()=>{ DB = d; DB.cur = v.cur; save(); toast('✅ Tiklandi'); });
-        return;
-      }
-      DB.cur = v.cur; save();
-    }
-  });
-  form.querySelector('#bExp').onclick = async () => {
-    const txt = JSON.stringify(DB);
-    try { await navigator.clipboard.writeText(txt); toast('📋 Nusxa olindi — o\'zingizga yuborib qo\'ying'); }
-    catch(e){ const ta=document.getElementById('f_imp'); ta.value=txt; ta.select(); toast('Matnni belgilab, nusxa oling'); }
-  };
+function setForm(){
+  sheet({title:'⚙️ Sozlamalar',fields:[{id:'cur',label:'Valyuta',value:DB.cur,options:['$',"so'm",'₺','€','₽']}],
+    extra:`<p class="hint">${hasCloud?'☁️ Ma\'lumotlar Telegram bulutida saqlanadi.':'⚠️ Telegram tashqarisida: faqat shu brauzerda saqlanadi.'}</p>`,
+    onSubmit:v=>{DB.cur=v.cur;save()}});
 }
-
-function setTabs(){
-  document.getElementById('tabActive').classList.toggle('on', tab==='active');
-  document.getElementById('tabClosed').classList.toggle('on', tab==='closed');
-}
-document.getElementById('tabActive').onclick = () => { tab='active'; setTabs(); renderHome(); tap(); };
-document.getElementById('tabClosed').onclick = () => { tab='closed'; setTabs(); renderHome(); tap(); };
-document.getElementById('search').oninput = renderHome;
-document.getElementById('list').onclick = e => { const it = e.target.closest('.item'); if (it) openDetail(it.dataset.id); };
-document.getElementById('btnNew').onclick = newForm;
-document.getElementById('btnBack').onclick = goHome;
-document.getElementById('btnEdit').onclick = editForm;
-document.getElementById('btnSettings').onclick = settingsForm;
-try { tg.BackButton.onClick(() => { if (document.getElementById('sheetRoot').innerHTML) document.getElementById('sheetRoot').innerHTML=''; else goHome(); }); } catch(e){}
-
-(async () => {
-  setStatus('Yuklanmoqda…');
-  await load();
-  setStatus(hasCloud ? '' : (inTg ? '⚠️ Telegram eski — faqat shu telefonda saqlanadi' : 'Brauzer rejimi: faqat shu qurilmada saqlanadi'));
-  render();
-})();
+function setTabs(){$('tA').classList.toggle('on',tab==='active');$('tC').classList.toggle('on',tab==='closed')}
+$('tA').onclick=()=>{tab='active';setTabs();renderHome()};
+$('tC').onclick=()=>{tab='closed';setTabs();renderHome()};
+$('search').oninput=renderHome;
+$('list').onclick=e=>{const it=e.target.closest('.item');if(it)openDetail(it.dataset.id)};
+$('bNew').onclick=newForm;$('bBack').onclick=goHome;$('bEdit').onclick=editForm;$('bSet').onclick=setForm;
+try{tg.BackButton.onClick(()=>{if($('sheetRoot').innerHTML)$('sheetRoot').innerHTML='';else goHome()})}catch(e){}
+(async()=>{setStatus('Yuklanmoqda…');await load();setStatus(hasCloud?'':'Brauzer rejimi: faqat shu qurilmada saqlanadi');render()})();
 </script>
 </body>
 </html>
