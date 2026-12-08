@@ -64,6 +64,9 @@ h3{font-size:14px;color:var(--hint);margin:10px 2px 8px}
 .sb{display:flex;gap:8px}
 .sb button{flex:1;padding:14px;border-radius:12px;font-weight:700;background:var(--bg2);color:var(--text)}
 .sb .go{background:var(--acc);color:var(--acct)}
+.ro #bNew,.ro #bEdit,.ro #bSet,.ro .acts,.ro .x{display:none!important}
+.deny{text-align:center;padding:60px 16px}
+.deny b{font-size:26px;display:block;margin:10px 0;user-select:all}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:99}
 </style>
 </head>
@@ -87,44 +90,60 @@ const tg=window.Telegram&&window.Telegram.WebApp;
 const inTg=!!(tg&&tg.initData);
 if(tg){try{tg.ready();tg.expand()}catch(e){}}
 const ver=v=>!!(tg&&tg.isVersionAtLeast&&tg.isVersionAtLeast(v));
-const hasCloud=inTg&&ver('6.9')&&!!tg.CloudStorage;
 const haptic=t=>{try{tg.HapticFeedback.notificationOccurred(t)}catch(e){}};
 function ask(m,cb){if(inTg&&ver('6.2'))tg.showConfirm(m,ok=>ok&&cb());else if(confirm(m))cb()}
 const $=id=>document.getElementById(id);
+const API='https://qarz.ealisher013.workers.dev';
 const LS='qarz_daftar_v1';
-let DB={v:1,cur:'$',savedAt:0,people:[]},prevN=0;
+let DB={v:1,cur:'$',savedAt:0,people:[],viewers:[]},role='local',myId='',offMsg='⚠️ Internet yo\'q — eski ma\'lumot';
 const cGet=k=>new Promise((r,j)=>tg.CloudStorage.getItems(k,(e,v)=>e?j(e):r(v||{})));
-const cSet=(k,v)=>new Promise((r,j)=>tg.CloudStorage.setItem(k,v,(e,o)=>e?j(e):r(o)));
-const cDel=k=>new Promise(r=>tg.CloudStorage.removeItems(k,()=>r()));
 function parseDB(t){try{const d=JSON.parse(t);if(d&&Array.isArray(d.people))return d}catch(e){}return null}
-async function load(){
+async function oldData(){
   let local=null,cloud=null;
   try{local=parseDB(localStorage.getItem(LS))}catch(e){}
-  if(hasCloud){try{
+  if(inTg&&ver('6.9')&&tg.CloudStorage){try{
     const n=parseInt((await cGet(['qd_n'])).qd_n||'0',10);
-    if(n>0){const ks=Array.from({length:n},(_,i)=>'qd_'+i);const v=await cGet(ks);cloud=parseDB(ks.map(k=>v[k]||'').join(''));prevN=n}
+    if(n>0){const ks=Array.from({length:n},(_,i)=>'qd_'+i);const v=await cGet(ks);cloud=parseDB(ks.map(k=>v[k]||'').join(''))}
   }catch(e){}}
-  const best=[cloud,local].filter(Boolean).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0];
-  if(best)DB=best;
-  if(!DB.cur)DB.cur='$';
-  if(cloud&&local&&(local.savedAt||0)>(cloud.savedAt||0))cloudSave();
+  return[cloud,local].filter(Boolean).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0))[0]||null;
+}
+async function api(method,body){
+  const r=await fetch(API,{method,body,headers:{'X-Init-Data':tg.initData,'Content-Type':'application/json'}});
+  return{status:r.status,j:await r.json().catch(()=>({}))};
+}
+async function load(){
+  if(!inTg){DB=(await oldData())||DB;role='local';return}
+  try{
+    const{status,j}=await api('GET');
+    myId=j.id||'';
+    if(status===403){role='denied';return}
+    if(status===401)offMsg='⚠️ Server: BOT_TOKEN xato yoki eski';
+    if(status!==200)throw 0;
+    role=j.role;
+    if(j.db)DB=j.db;
+    else if(role==='owner'){const o=await oldData();if(o){DB=o;push()}}
+    try{localStorage.setItem(LS+'_c',JSON.stringify(DB))}catch(e){}
+  }catch(e){
+    role='offline';
+    try{DB=parseDB(localStorage.getItem(LS+'_c'))||DB}catch(e){}
+  }
+  if(!DB.cur)DB.cur='$';if(!DB.viewers)DB.viewers=[];
 }
 let saving=false,pending=false;
-function save(){DB.savedAt=Date.now();try{localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}cloudSave();render()}
-async function cloudSave(){
-  if(!hasCloud)return;
+function save(){DB.savedAt=Date.now();try{localStorage.setItem(role==='local'?LS:LS+'_c',JSON.stringify(DB))}catch(e){}push();render()}
+async function push(){
+  if(role!=='owner')return;
   if(saving){pending=true;return}
   saving=true;
   do{pending=false;setStatus('Saqlanmoqda…');
-    const t=JSON.stringify(DB),ch=[];for(let i=0;i<t.length;i+=3500)ch.push(t.slice(i,i+3500));
-    try{
-      for(let i=0;i<ch.length;i++)await cSet('qd_'+i,ch[i]);
-      await cSet('qd_n',String(ch.length));
-      if(prevN>ch.length){const o=[];for(let i=ch.length;i<prevN;i++)o.push('qd_'+i);await cDel(o)}
-      prevN=ch.length;setStatus('☁️ Saqlandi');
-    }catch(e){setStatus('⚠️ Bulutga saqlanmadi — telefonda saqlandi')}
+    try{const{status}=await api('POST',JSON.stringify(DB));setStatus(status===200?'☁️ Saqlandi':'⚠️ Saqlanmadi ('+status+')')}
+    catch(e){setStatus('⚠️ Internet yo\'q — saqlanmadi')}
   }while(pending);
   saving=false;
+}
+async function refresh(){
+  if(role!=='viewer'||$('sheetRoot').innerHTML)return;
+  try{const{status,j}=await api('GET');if(status===200&&j.db&&j.db.savedAt!==DB.savedAt){DB=j.db;render()}}catch(e){}
 }
 let stT;function setStatus(t){$('status').textContent=t;clearTimeout(stT);if(t==='☁️ Saqlandi')stT=setTimeout(()=>$('status').textContent='',2000)}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -150,7 +169,7 @@ function contact(c){
   if(/^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(u))return{user:u};
   return{raw:c};
 }
-function linksHTML(p){
+  function linksHTML(p){
   const c=contact(p.contact);if(!c)return'';
   if(c.user)return`<a href="#" data-tg="https://t.me/${c.user}">✈️ @${esc(c.user)}</a>`;
   if(c.phone)return`<a href="tel:${c.phone}">📞 ${esc(p.contact)}</a>`+(c.tgp?`<a href="#" data-tg="${c.tgp}">✈️ Telegram</a>`:'');
@@ -165,7 +184,7 @@ function stats(p){
 }
 const find=id=>DB.people.find(p=>p.id===id);
 const byName=n=>DB.people.find(p=>p.name.trim().toLowerCase()===n.trim().toLowerCase());
-  let tab='active',current=null;
+let tab='active',current=null;
 function render(){if(current&&find(current))renderDetail();else{current=null;showHome()}renderHome()}
 function renderHome(){
   let tot=0,given=0,back=0,act=0,cl=0;
@@ -284,9 +303,10 @@ function editForm(){
     p.name=v.name;p.contact=v.contact;save()}});
 }
 function setForm(){
-  sheet({title:'⚙️ Sozlamalar',fields:[{id:'cur',label:'Valyuta',value:DB.cur,options:['$',"so'm",'₺','€','₽']}],
-    extra:`<p class="hint">${hasCloud?'☁️ Ma\'lumotlar Telegram bulutida saqlanadi.':'⚠️ Telegram tashqarisida: faqat shu brauzerda saqlanadi.'}</p>`,
-    onSubmit:v=>{DB.cur=v.cur;save()}});
+  sheet({title:'⚙️ Sozlamalar',fields:[{id:'cur',label:'Valyuta',value:DB.cur,options:['$',"so'm",'₺','€','₽']},
+    {id:'vw',label:'Kuzatuvchilar ID (vergul bilan) — faqat ko\'radi',value:(DB.viewers||[]).join(', '),ph:'123456789, 987654321'}],
+    extra:`<p class="hint">Sizning ID: <b>${esc(myId||'—')}</b><br>Kuzatuvchi botni ochsa, o'z ID raqamini ko'radi — shuni bu yerga yozing.</p>`,
+    onSubmit:v=>{DB.cur=v.cur;DB.viewers=v.vw.split(/[\s,;]+/).filter(x=>/^\d+$/.test(x));save()}});
 }
 function setTabs(){$('tA').classList.toggle('on',tab==='active');$('tC').classList.toggle('on',tab==='closed')}
 $('tA').onclick=()=>{tab='active';setTabs();renderHome()};
@@ -295,7 +315,12 @@ $('search').oninput=renderHome;
 $('list').onclick=e=>{const it=e.target.closest('.item');if(it)openDetail(it.dataset.id)};
 $('bNew').onclick=newForm;$('bBack').onclick=goHome;$('bEdit').onclick=editForm;$('bSet').onclick=setForm;
 try{tg.BackButton.onClick(()=>{if($('sheetRoot').innerHTML)$('sheetRoot').innerHTML='';else goHome()})}catch(e){}
-(async()=>{setStatus('Yuklanmoqda…');await load();setStatus(hasCloud?'':'Brauzer rejimi: faqat shu qurilmada saqlanadi');render()})();
+(async()=>{setStatus('Yuklanmoqda…');await load();
+  if(role==='denied'){$('home').innerHTML=`<div class="deny">🔒 Sizda ruxsat yo'q<b>${esc(myId)}</b><span class="hint">Bu sizning Telegram ID raqamingiz.<br>Uni daftar egasiga yuboring — u sizni kuzatuvchi qilib qo'shadi.</span></div>`;return}
+  if(role!=='owner'&&role!=='local')document.body.classList.add('ro');
+  setStatus({viewer:'👁 Faqat ko\'rish rejimi',offline:offMsg,local:'Brauzer rejimi',owner:''}[role]);
+  render();if(role==='viewer')setInterval(refresh,20000);
+})();
 </script>
 </body>
 </html>
